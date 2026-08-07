@@ -105,9 +105,31 @@ class SchemaManager:
     CREATE INDEX IF NOT EXISTS idx_smart_rules ON smart_playlist_rules (playlist_id);
     """
     
-    def __init__(self, db_path: str):
-        self.db_path = Path(db_path)
+    def __init__(self, db_path: Optional[str] = None):
+        if db_path:
+            self.db_path = Path(db_path)
+        else:
+            self.db_path = None
         self._connection: Optional[sqlite3.Connection] = None
+    
+    async def create_schema(self, db_connection):
+        """
+        Create schema on provided aiosqlite connection.
+        
+        Args:
+            db_connection: aiosqlite.Connection instance
+        """
+        try:
+            # Execute schema
+            await db_connection.executescript(self.SCHEMA_SQL)
+            await db_connection.commit()
+            
+            logger.info("Database schema created successfully")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to create schema: {e}")
+            return False
     
     def initialize(self) -> bool:
         """
