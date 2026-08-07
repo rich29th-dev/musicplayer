@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "offline-music-player"
+version = "1.0.0"
+description = "Premium Local-First Offline Windows Music Player"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Music Player Team"}
+]
+keywords = [
+    "music",
+    "player",
+    "offline",
+    "local",
+    "windows",
+    "audio",
+    "flac",
+    "mp3"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Sound/Audio :: Players",
+]
+
+dependencies = [
+    "aiosqlite>=0.19.0",
+    "mutagen>=1.47.0",
+    "tinytag>=1.9.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "Pillow>=10.0.0",
+    "watchdog>=3.0.0",
+    "python-dateutil>=2.8.2",
+]
+
+[project.optional-dependencies]
+windows = [
+    "pycaw>=20230407",
+    "comtypes>=1.2.0",
+    "pywin32>=306",
+    "pypresence>=4.3.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+music-player = "src.main:main_entry"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/offline-music-player"
+Repository = "https://github.com/yourusername/offline-music-player.git"
+Issues = "https://github.com/yourusername/offline-music-player/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311']
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

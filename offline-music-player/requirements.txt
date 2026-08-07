@@ -1,0 +1,29 @@
+# Core Dependencies
+pydub>=0.25.1
+mutagen>=1.47.0
+tinytag>=1.9.0
+
+# Database
+aiosqlite>=0.19.0
+sqlite3
+
+# Audio Processing
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Windows Integration (Windows only)
+# pycaw>=20230407  # Core Audio Windows
+# comtypes>=1.2.0   # COM interfaces for SMTC
+# pywin32>=306      # Win32 API hooks
+
+# UI Framework
+# PyQt6>=6.5.0      # Alternative to WinUI for cross-platform dev
+# PyQt6-Qt6>=6.5.0
+
+# Discord RPC
+# pypresence>=4.3.0
+
+# Utilities
+Pillow>=10.0.0
+watchdog>=3.0.0
+python-dateutil>=2.8.2
